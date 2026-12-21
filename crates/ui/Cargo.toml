@@ -21,7 +21,7 @@ rfd = "0.18.0"
 serde.workspace = true
 serde_json.workspace = true
 sha2 = "0.11.3"
-tauri = { version = "2.13.1", features = [] }
+tauri = { version = "2.13.1", features = ["custom-protocol"] }
 
 [target.'cfg(windows)'.dependencies]
 winreg.workspace = true

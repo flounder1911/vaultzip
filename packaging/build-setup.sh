@@ -12,6 +12,19 @@ ref="$(git -C "$repo" rev-parse --verify "${1:-HEAD}^{commit}")"
 src="$repo/target/setup-src"
 export CARGO_TARGET_DIR="$repo/target"
 
+# Rust writes the full path of every source file into the program for its panic messages. Rewrite
+# those paths so the installer doesn't carry the builder's home folder or user name. When several
+# prefixes match, rustc uses the last one, so the broad home-folder rule comes first.
+winpath() { cygpath -w "$1"; }
+remap=(
+  "--remap-path-prefix=$(winpath "$HOME")=/home"
+  "--remap-path-prefix=$(winpath "${CARGO_HOME:-$HOME/.cargo}")=/cargo"
+  "--remap-path-prefix=$(winpath "$repo/target")=/target"
+  "--remap-path-prefix=$(winpath "$src")=/vaultzip"
+)
+CARGO_ENCODED_RUSTFLAGS="$(IFS=$'\x1f'; echo "${remap[*]}")"
+export CARGO_ENCODED_RUSTFLAGS
+
 # Only a real worktree has a .git *file*; never run git inside a plain folder (it would act on this repo).
 if [ -f "$src/.git" ]; then
   git -C "$src" checkout --quiet --force --detach "$ref"

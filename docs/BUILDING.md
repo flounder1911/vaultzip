@@ -169,7 +169,9 @@ MinGW has to be on PATH in the Git Bash window as well. The script:
 
 1. Resolves the ref to a commit and checks it out in a git worktree at `target/setup-src`. The
    worktree stays between runs, so builds stay incremental.
-2. Builds `vaultzip` and `vaultzip-shell` from that commit into the shared `target\release`.
+2. Builds `vaultzip` and `vaultzip-shell` from that commit into the shared `target\release`,
+   with `--remap-path-prefix` so the source paths Rust keeps for panic messages read `/cargo/...`
+   and `/vaultzip/...` instead of folders under your home folder.
 3. Copies `vaultzip.exe`, `WebView2Loader.dll` and `vaultzip_shell.dll` (as
    `vaultzip-shell.dll`) into `target\setup-payload`, along with `VaultZip.msix` and
    `VaultZip.cer` when they are in `target\release`.
