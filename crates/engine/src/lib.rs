@@ -316,6 +316,10 @@ fn clean_component(s: &str) -> String {
 /// Absolute path with the \\?\ prefix so names past 260 characters work.
 pub fn long_path(p: &Path) -> io::Result<PathBuf> {
     let abs = std::path::absolute(p)?;
+    // The \\?\ prefix is Windows-only; elsewhere an absolute path is already the whole answer.
+    if !cfg!(windows) {
+        return Ok(abs);
+    }
     let s = abs.as_os_str().to_string_lossy();
     if s.starts_with(r"\\?\") {
         Ok(abs)

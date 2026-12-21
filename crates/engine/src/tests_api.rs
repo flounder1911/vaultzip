@@ -169,7 +169,10 @@ fn progress_observer_impl() {
     p.set_telemetry(Arc::new(move |_| *s2.lock().unwrap() += 1));
     o.telemetry(Telemetry::Note { job: "x".into(), ts_ms: 0, level: "info".into(), msg: "m".into() });
     assert_eq!(*seen.lock().unwrap(), 1);
-    // Mark-of-the-Web: only runs when a zone is set and the file can run code
+    // Mark-of-the-Web: only runs on Windows, when a zone is set and the file can run code
+    if !cfg!(windows) {
+        return;
+    }
     let t = Tmp::new("motw");
     let f = t.p("a.txt");
     fs::write(&f, b"x").unwrap();

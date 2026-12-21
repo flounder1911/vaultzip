@@ -1011,7 +1011,7 @@ fn helper_archive_stem() {
     assert_eq!(s("file.txt.gz"), "file.txt");
     assert_eq!(s("noext"), "noext");
     assert_eq!(s(".zip"), ".zip", "name equal to extension is kept");
-    assert_eq!(s("C:\\dir\\pkg.7z"), "pkg");
+    assert_eq!(s(Path::new("dir").join("pkg.7z").to_str().unwrap()), "pkg");
 }
 
 fn ei(p: &str, d: bool) -> EntryInfo {
@@ -1020,15 +1020,17 @@ fn ei(p: &str, d: bool) -> EntryInfo {
 
 #[test]
 fn helper_smart_dest() {
-    let arc = Path::new("C:\\dl\\foo.zip");
+    let dl = std::env::temp_dir().join("dl");
+    let arc_buf = dl.join("foo.zip");
+    let arc = arc_buf.as_path();
     let one = vec![ei("top", true), ei("top/a.txt", false), ei("top/sub", true), ei("top/sub/b.txt", false)];
-    assert_eq!(smart_dest(arc, &one, false), PathBuf::from("C:\\dl"));
+    assert_eq!(smart_dest(arc, &one, false), dl);
     let loose = vec![ei("a.txt", false), ei("top/b.txt", false)];
-    assert_eq!(smart_dest(arc, &loose, false), PathBuf::from("C:\\dl").join("foo"));
+    assert_eq!(smart_dest(arc, &loose, false), dl.join("foo"));
     let two = vec![ei("a/x.txt", false), ei("b/y.txt", false)];
-    assert_eq!(smart_dest(arc, &two, false), PathBuf::from("C:\\dl").join("foo"));
-    assert_eq!(smart_dest(arc, &loose, true), PathBuf::from("C:\\dl"), "here=true");
-    assert_eq!(smart_dest(arc, &[], false), PathBuf::from("C:\\dl").join("foo"));
+    assert_eq!(smart_dest(arc, &two, false), dl.join("foo"));
+    assert_eq!(smart_dest(arc, &loose, true), dl, "here=true");
+    assert_eq!(smart_dest(arc, &[], false), dl.join("foo"));
     assert_eq!(smart_dest(Path::new("bare.tar.gz"), &loose, false), PathBuf::from(".").join("bare"));
 }
 
@@ -1055,6 +1057,15 @@ fn helper_time_roundtrip() {
 }
 
 #[test]
+#[cfg(not(windows))]
+fn helper_long_path_is_plain_absolute() {
+    let p = long_path(Path::new("a/b")).unwrap();
+    assert!(p.is_absolute() && p.ends_with("a/b"), "{p:?}");
+    assert_eq!(long_path(&p).unwrap(), p, "idempotent");
+}
+
+#[test]
+#[cfg(windows)]
 fn helper_long_path_and_display() {
     let p = long_path(Path::new("C:\\a\\b")).unwrap();
     assert_eq!(p, PathBuf::from("\\\\?\\C:\\a\\b"));
