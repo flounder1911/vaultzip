@@ -708,7 +708,7 @@ impl FileHeader {
     fn from_raw(h: &RawHeaderEx, redir: &[native::WCHAR]) -> Self {
         // Fields of a packed struct are copied out before use (no references to them).
         let name_w = h.file_name_w;
-        let filename = widestring::WideCString::from_vec_truncate(name_w.to_vec());
+        let filename = widestring::WideCString::from_vec_truncate(wide(&name_w));
         let redir_type = h.redir_type;
         FileHeader {
             filename: PathBuf::from(filename.to_os_string()),
@@ -720,11 +720,16 @@ impl FileHeader {
             file_attr: h.file_attr,
             redir_type,
             redir_name: (redir_type != 0).then(|| {
-                let n = widestring::WideCString::from_vec_truncate(redir.to_vec());
+                let n = widestring::WideCString::from_vec_truncate(wide(redir));
                 PathBuf::from(n.to_os_string())
             }),
         }
     }
+}
+
+/// wchar_t is u16 on Windows and i32 on Linux and macOS, while `WideChar` is u16 or u32.
+fn wide(s: &[native::WCHAR]) -> Vec<widestring::WideChar> {
+    s.iter().map(|&c| c as widestring::WideChar).collect()
 }
 
 fn unpack_unp_size(unp_size: c_uint, unp_size_high: c_uint) -> u64 {
