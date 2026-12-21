@@ -429,7 +429,10 @@ fn overwrite_attrs_and_mtime() {
     let rep = a.extract(&dest, false, &NullObserver).unwrap();
     assert_eq!(rep.files, 1);
     let got = dest.join("tree/ro.txt");
-    assert!(fs::metadata(&got).unwrap().permissions().readonly());
+    // attrs holds Windows file attributes (SPEC.md), so read-only comes back on Windows only.
+    if cfg!(windows) {
+        assert!(fs::metadata(&got).unwrap().permissions().readonly());
+    }
     assert_eq!(fs::metadata(&got).unwrap().modified().unwrap(), when);
     // Existing target: skipped without overwrite, replaced with it.
     let rep = a.extract(&dest, false, &NullObserver).unwrap();
