@@ -1,0 +1,34 @@
+{
+  "bundle": {
+    "active": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.png"
+    ],
+    "category": "Utility",
+    "publisher": "VaultZip contributors",
+    "copyright": "Copyright (c) 2026 VaultZip contributors",
+    "license": "MIT",
+    "shortDescription": "Fast archive manager",
+    "longDescription": "VaultZip opens, tests, extracts and creates zip, 7z, rar, tar and .vzip archives using every CPU core, with a detailed view of what is inside each archive.",
+    "fileAssociations": [
+      {
+        "ext": ["vzip"],
+        "name": "VaultZip archive",
+        "description": "VaultZip archive",
+        "role": "Editor",
+        "rank": "Owner",
+        "mimeType": "application/x-vaultzip",
+        "exportedType": { "identifier": "app.vaultzip.vzip", "conformsTo": ["public.data", "public.archive"] }
+      },
+      { "ext": ["zip"], "name": "Zip archive", "role": "Viewer", "rank": "Alternate", "mimeType": "application/zip" },
+      { "ext": ["7z"], "name": "7-Zip archive", "role": "Viewer", "rank": "Alternate", "mimeType": "application/x-7z-compressed" },
+      { "ext": ["rar"], "name": "RAR archive", "role": "Viewer", "rank": "Alternate", "mimeType": "application/vnd.rar" },
+      { "ext": ["tar", "tgz", "tzst", "txz", "tbz2"], "name": "Tar archive", "role": "Viewer", "rank": "Alternate", "mimeType": "application/x-tar" }
+    ],
+    "macOS": { "signingIdentity": "-", "minimumSystemVersion": "10.15" }
+  }
+}

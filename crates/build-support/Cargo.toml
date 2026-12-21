@@ -1,0 +1,9 @@
+[package]
+name = "vaultzip-build-support"
+description = "Build-time helpers: PNG -> multi-size .ico and a Win32 icon resource with a chosen ID"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }

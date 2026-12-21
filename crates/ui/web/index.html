@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VaultZip</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/core.css">
+<link rel="stylesheet" href="css/files.css">
+<link rel="stylesheet" href="css/xray.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/health.css">
+<link rel="stylesheet" href="css/create.css">
+<link rel="stylesheet" href="css/inspect.css">
+<link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<!-- Title bar: drag region, back, search, window buttons -->
+<header class="topbar" data-tauri-drag-region>
+  <div class="brand" data-tauri-drag-region>
+    <img src="icon.png" alt="" class="brand-mark" data-tauri-drag-region>
+    <span data-tauri-drag-region>VaultZip</span>
+  </div>
+  <button class="icon-btn" id="backBtn" title="Up one folder (Backspace)" aria-label="Up one folder"></button>
+  <label class="search" id="searchBox">
+    <span class="search-ico" aria-hidden="true"></span>
+    <input id="search" type="search" placeholder="Search this archive" autocomplete="off" spellcheck="false">
+  </label>
+  <div class="win-btns">
+    <button class="win-btn" id="winMin" aria-label="Minimize"></button>
+    <button class="win-btn" id="winMax" aria-label="Maximize"></button>
+    <button class="win-btn close" id="winClose" aria-label="Close"></button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="side">
+    <nav class="panel nav" id="nav" aria-label="Views">
+      <button data-view="home" class="nav-item"><span class="nav-ico" data-icon="home"></span>Home</button>
+      <button data-view="files" class="nav-item needs-archive"><span class="nav-ico" data-icon="files"></span>Files</button>
+      <button data-view="xray" class="nav-item needs-archive"><span class="nav-ico" data-icon="xray"></span>X-ray</button>
+      <button data-view="health" class="nav-item needs-archive"><span class="nav-ico" data-icon="shield"></span>Health</button>
+      <button data-view="create" class="nav-item"><span class="nav-ico" data-icon="create"></span>Create</button>
+      <button data-view="settings" class="nav-item"><span class="nav-ico" data-icon="settings"></span>Settings</button>
+    </nav>
+    <section class="panel side-recent">
+      <h3 class="side-title">Recent archives</h3>
+      <ul class="recent-list" id="recentList"></ul>
+    </section>
+    <section class="panel side-install" id="installCard"></section>
+  </aside>
+
+  <div class="work" id="work">
+    <main class="main" id="main">
+      <section class="view" id="view-home" data-view="home"></section>
+      <section class="view" id="view-files" data-view="files"></section>
+      <section class="view" id="view-xray" data-view="xray"></section>
+      <section class="view" id="view-health" data-view="health"></section>
+      <section class="view" id="view-create" data-view="create"></section>
+      <section class="view" id="view-settings" data-view="settings"></section>
+    </main>
+    <!-- Inspection & Telemetry drawer (inspect.js owns everything inside) -->
+    <section class="drawer" id="drawer" aria-label="Inspection and telemetry" hidden></section>
+  </div>
+</div>
+
+<footer class="statusbar" id="statusbar">
+  <div class="status-msg" id="statusMsg">Ready</div>
+  <div class="status-progress" id="statusProgress" hidden>
+    <div class="progress"><i id="progressFill"></i></div>
+    <span class="status-detail" id="statusDetail"></span>
+    <button class="btn ghost small" id="cancelJob">Cancel</button>
+  </div>
+  <div class="status-right" id="statusRight"></div>
+</footer>
+
+<!-- Compact window used by right-click actions (body.compact) -->
+<div class="compact-card" id="compact"></div>
+
+<!-- Overlays -->
+<div class="sheet-layer" id="sheetLayer" hidden></div>
+<div class="drop-overlay" id="dropOverlay" hidden><div class="drop-target"><div class="drop-ico"></div><p id="dropText">Drop to open</p></div></div>
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+<div class="ctx-menu" id="ctxMenu" hidden></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/core.js"></script>
+<script src="js/home.js"></script>
+<script src="js/files.js"></script>
+<script src="js/xray.js"></script>
+<script src="js/health.js"></script>
+<script src="js/create.js"></script>
+<script src="js/inspect.js"></script>
+<script src="js/settings.js"></script>
+<script>V.start();</script>
+</body>
+</html>

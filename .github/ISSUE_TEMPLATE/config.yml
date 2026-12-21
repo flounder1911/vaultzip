@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Report a security problem privately"
+    url: https://github.com/flounder1911/vaultzip/security/advisories/new
+    about: "Please don't open a public issue for a vulnerability. Use GitHub's private reporting form, which only the people who maintain VaultZip can see."

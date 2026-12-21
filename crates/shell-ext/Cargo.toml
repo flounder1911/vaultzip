@@ -1,0 +1,28 @@
+[package]
+name = "vaultzip-shell"
+description = "vaultzip-shell.dll: Windows 11 File Explorer top-level menu (IExplorerCommand)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[lib]
+name = "vaultzip_shell"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+] }
+windows-core = { workspace = true }
+
+[build-dependencies]
+vaultzip-build-support = { workspace = true }

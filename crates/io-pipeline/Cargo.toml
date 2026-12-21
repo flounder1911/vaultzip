@@ -1,0 +1,10 @@
+[package]
+name = "vaultzip-io-pipeline"
+description = "Bounded parallel chunk pipeline with ordered output and JSONL telemetry"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true

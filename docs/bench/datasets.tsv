@@ -1,0 +1,5 @@
+# name	title	note (sizes in decimal MB)
+source	Source code	27,755 files, 643 MB (zip: 99 MB): open-source Rust libraries
+docs	Toolchain with docs	66,074 files, 1,404 MB (zip: 376 MB): a Rust toolchain with its HTML docs
+binaries	Large binaries	210 files, 937 MB (zip: 248 MB): a Rust compiler toolchain
+onefile	One big file	1 file, 978 MB (zip: 281 MB): a C/C++ compiler packed into one .tar

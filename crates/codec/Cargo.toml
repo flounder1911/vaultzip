@@ -1,0 +1,12 @@
+[package]
+name = "vaultzip-codec"
+description = "Compression frames for VaultZip: zstd, lz4 and store, with per-frame trace output"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+tracing.workspace = true
+zstd.workspace = true
+lz4_flex = { version = "0.11", default-features = false, features = ["safe-encode", "safe-decode"] }

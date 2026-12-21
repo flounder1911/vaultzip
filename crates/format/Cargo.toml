@@ -1,0 +1,17 @@
+[package]
+name = "vaultzip-format"
+description = "The .vzip container: versioned header, frames, encrypted index, inspection report"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "vzip-inspect"
+path = "src/bin/vzip-inspect.rs"
+
+[dependencies]
+vaultzip-codec.workspace = true
+vaultzip-crypto.workspace = true
+vaultzip-io-pipeline.workspace = true
+serde.workspace = true
+serde_json.workspace = true

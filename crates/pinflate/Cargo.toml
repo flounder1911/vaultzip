@@ -1,0 +1,13 @@
+[package]
+name = "vaultzip-pinflate"
+description = "Parallel decoding of one raw DEFLATE stream (speculative block-boundary search, marker resolution)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+crc32fast = "1.5"
+
+[dev-dependencies]
+flate2 = { version = "1.1.11", default-features = false, features = ["zlib-rs"] }
+zip = { version = "9.10.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }

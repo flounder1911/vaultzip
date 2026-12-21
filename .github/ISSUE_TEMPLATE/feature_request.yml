@@ -1,0 +1,31 @@
+name: "Feature request"
+description: "Suggest a change that would make VaultZip more useful."
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea.
+
+        Some changes are agreed on in an issue before much code is written: a new archive format, a change to the `.vzip` container, or a change to what installing writes to the registry. Describe the problem and your approach here, and wait for agreement before you start. `CONTRIBUTING.md` in the repository has the details.
+
+        VaultZip has no password recovery and never will, so please don't ask for it.
+  - type: textarea
+    id: problem
+    attributes:
+      label: "What problem are you trying to solve?"
+      description: "What you want to do, what gets in the way, and what you do today instead."
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: "Proposed solution"
+      description: "What you would like VaultZip to do."
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives considered"
+      description: "Other ways you thought of, and why they don't work for you."

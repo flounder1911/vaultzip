@@ -1,0 +1,3 @@
+cert-password.txt
+*.pfx
+out/

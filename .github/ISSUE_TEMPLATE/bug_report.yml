@@ -1,0 +1,114 @@
+name: "Bug report"
+description: "Something in VaultZip doesn't work the way it should."
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report it.
+
+        Please don't describe a security problem in a public issue. A way for an archive to write outside the folder you chose, to make VaultZip create a link, to lose the mark-of-the-web, to skip a checksum or to weaken the encryption belongs in a private report instead: open the [Security tab](https://github.com/flounder1911/vaultzip/security) of the repository and choose **Report a vulnerability**. `SECURITY.md` in the repository has the details.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: "What happened"
+      description: "What went wrong. If VaultZip showed an error message, copy its exact text."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce"
+      description: "What you did, step by step, from starting VaultZip to the problem."
+      placeholder: |
+        1. Open the archive ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What did you expect to happen?"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "VaultZip version"
+      description: "In Settings, under *About VaultZip*. On Windows, `vaultzip.exe status` prints it as well. If the About section says *Not installed, running from a folder*, name the release or commit VaultZip was built from."
+      placeholder: "For example: 1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: "Operating system"
+      options:
+        - "Windows 11"
+        - "Windows 10"
+        - "macOS"
+        - "Linux"
+    validations:
+      required: true
+  - type: input
+    id: os-version
+    attributes:
+      label: "Operating system version"
+      placeholder: "The Windows version and build, the macOS version, or the Linux distribution and version"
+    validations:
+      required: true
+  - type: dropdown
+    id: archive-type
+    attributes:
+      label: "Archive format"
+      description: "If the problem depends on how the archive was made, say which program made it, in the steps above."
+      options:
+        - ".vzip"
+        - ".zip, .jar, .apk or a self-extracting .exe"
+        - ".7z"
+        - ".rar"
+        - ".tar"
+        - ".tar.gz or .tgz"
+        - ".tar.xz or .txz"
+        - ".tar.bz2 or .tbz2"
+        - ".tar.zst or .tzst"
+        - ".gz, .xz, .bz2 or .zst (one compressed file)"
+        - "There is no archive"
+    validations:
+      required: true
+  - type: dropdown
+    id: how-started
+    attributes:
+      label: "How did you start the action?"
+      options:
+        - "In the VaultZip window"
+        - "From File Explorer's right-click menu"
+        - "From the command line"
+        - "Somewhere else, such as Settings or the installer"
+    validations:
+      required: true
+  - type: dropdown
+    id: can-share
+    attributes:
+      label: "Can you share an archive that shows the problem?"
+      description: "A small archive helps most. Files can be attached to any text box in this form."
+      options:
+        - "Yes, I attached one"
+        - "No, it is too large or it isn't mine to share"
+        - "There is no specific archive"
+    validations:
+      required: true
+  - type: textarea
+    id: telemetry
+    attributes:
+      label: "Telemetry record"
+      description: "VaultZip keeps a log of each job, called telemetry. Open the inspector with Ctrl+I (Cmd+I on macOS), choose its *Telemetry* tab and select *Save .jsonl*. Attach that file or paste the lines from around the problem."
+  - type: checkboxes
+    id: private-data
+    attributes:
+      label: "Private data"
+      description: "An issue is public, and so is everything attached to it. Please don't attach an archive that contains private data: a small one made from files created for the purpose shows the problem just as well. A saved telemetry record lists file names and paths, so look through it before you attach it."
+      options:
+        - label: "Nothing I attach contains private data, and I have checked any archive and telemetry record for names and paths I don't want public."
+          required: true

@@ -1,0 +1,6 @@
+target/
+*.vaultzip-part
+*.vzip-part
+/packaging/out/
+/packaging/*.pfx
+/dist/

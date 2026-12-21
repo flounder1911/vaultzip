@@ -1,0 +1,31 @@
+[package]
+name = "vaultzip-setup"
+description = "VaultZip-Setup.exe: one file that installs VaultZip for the current user on Windows 10 and 11"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "VaultZip-Setup"
+path = "src/main.rs"
+
+[dependencies]
+zstd.workspace = true
+serde_json.workspace = true
+winreg.workspace = true
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_UI_Controls",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_Com",
+    "Win32_System_Com_Urlmon",
+    "Win32_Security_Cryptography",
+    "Win32_Security_Cryptography_Catalog",
+    "Win32_Security_Cryptography_Sip",
+    "Win32_Security_WinTrust",
+    "Win32_System_LibraryLoader",
+] }
+
+[build-dependencies]
+zstd.workspace = true
+vaultzip-build-support.workspace = true

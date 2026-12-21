@@ -1,0 +1,15 @@
+[package]
+name = "vaultzip-crypto"
+description = "Argon2id key derivation, AES-256-GCM / XChaCha20-Poly1305 sealing, BLAKE3 hashing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+argon2 = "0.5"
+aes-gcm = "0.10"
+chacha20poly1305 = "0.10"
+blake3 = "1"
+getrandom = "0.3"
+zeroize = "1"

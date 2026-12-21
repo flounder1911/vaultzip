@@ -1,0 +1,23 @@
+[package]
+name = "vaultzip-engine"
+description = "Multi-format archive engine (zip, 7z, rar, tar, gz, zst, xz, bz2, vzip)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+vaultzip-format.workspace = true
+vaultzip-io-pipeline.workspace = true
+vaultzip-pinflate.workspace = true
+bzip2 = "0.6.1"
+flate2 = "1.1.11"
+lzma-rust2 = "0.26.1"
+memmap2 = "0.9.12"
+rayon.workspace = true
+serde.workspace = true
+sevenz-rust2 = "0.28.0"
+tar = "0.4.47"
+time = { version = "0.3.55", features = ["local-offset"] }
+unrar = "0.5.8"
+zip = { version = "9.10.0", default-features = false, features = ["deflate-flate2-zlib-rs", "deflate64", "bzip2", "lzma", "xz", "zstd", "aes-crypto"] }
+zstd.workspace = true

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- VaultZip: three stacked archive slabs, a zipper down the front, and a vault dial where it closes. -->
+  <defs>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34d66f"/>
+      <stop offset="0.55" stop-color="#1aa83a"/>
+      <stop offset="1" stop-color="#0f7a14"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f9e2a"/>
+      <stop offset="1" stop-color="#0c6a10"/>
+    </linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15791b"/>
+      <stop offset="1" stop-color="#0a4f0d"/>
+    </linearGradient>
+    <linearGradient id="dial" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a302c"/>
+      <stop offset="1" stop-color="#151816"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <!-- back slab -->
+    <rect x="196" y="96" width="632" height="230" rx="78" fill="url(#back)"/>
+    <rect x="236" y="104" width="552" height="16" rx="8" fill="#5be08a" opacity="0.35"/>
+    <!-- middle slab -->
+    <rect x="140" y="226" width="744" height="250" rx="88" fill="url(#mid)"/>
+    <rect x="190" y="236" width="644" height="18" rx="9" fill="#6ee79a" opacity="0.4"/>
+    <!-- front slab -->
+    <rect x="80" y="372" width="864" height="560" rx="112" fill="url(#front)"/>
+    <rect x="140" y="384" width="744" height="22" rx="11" fill="#b5f5c9" opacity="0.55"/>
+  </g>
+
+  <!-- zipper track from the top edge down into the dial -->
+  <rect x="470" y="372" width="84" height="250" fill="#141815"/>
+  <g fill="#7cf0a5">
+    <rect x="452" y="398" width="44" height="22" rx="6"/>
+    <rect x="528" y="430" width="44" height="22" rx="6"/>
+    <rect x="452" y="462" width="44" height="22" rx="6"/>
+    <rect x="528" y="494" width="44" height="22" rx="6"/>
+    <rect x="452" y="526" width="44" height="22" rx="6"/>
+    <rect x="528" y="558" width="44" height="22" rx="6"/>
+  </g>
+
+  <!-- vault dial -->
+  <circle cx="512" cy="704" r="150" fill="#0c3d10" opacity="0.55"/>
+  <circle cx="512" cy="694" r="140" fill="url(#dial)" stroke="#7cf0a5" stroke-width="20"/>
+  <circle cx="512" cy="694" r="94" fill="none" stroke="#22c55e" stroke-width="12" stroke-dasharray="16 22"/>
+  <circle cx="512" cy="694" r="46" fill="#22c55e"/>
+  <rect x="502" y="586" width="20" height="58" rx="10" fill="#b5f5c9"/>
+</svg>

@@ -1,0 +1,26 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, macos-14]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      # The engine and format crates are portable. The Windows integration crates are tested on Windows
+      # by maintainers (they need the GNU toolchain, see docs/BUILDING.md).
+      - name: Test the portable crates
+        run: >
+          cargo test --release
+          -p vaultzip-engine -p vaultzip-format -p vaultzip-codec -p vaultzip-crypto
+          -p vaultzip-io-pipeline -p vaultzip-pinflate
