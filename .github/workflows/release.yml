@@ -24,7 +24,7 @@ jobs:
             target: ""
             artifact: vaultzip-linux-x64
           - name: macOS universal (dmg)
-            os: macos-14
+            os: macos-latest
             bundles: app,dmg
             target: universal-apple-darwin
             artifact: vaultzip-macos
