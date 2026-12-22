@@ -3,6 +3,23 @@
 Thanks for helping. This page covers setting up a build, finding your way around the code, the
 rules the code follows, and how to send a change.
 
+## Your own version
+
+You don't need permission to change VaultZip. The [MIT license](LICENSE) lets you fork it and take it
+in any direction, by hand or with AI tools. The rules on this page are only for changes you want
+merged into this repository.
+
+If you publish your own Windows version, give it its own names, so it doesn't clash with VaultZip on
+the same PC: the install folder, the registry keys and file types, the package identity and the menu
+CLSID. The shell integration contract in `CLAUDE.md` lists them. For the Windows 11 menu, make your own
+certificate with `packaging/make-cert.ps1`.
+
+## Changes made with AI
+
+They are welcome and are reviewed like any other change. `AGENTS.md` and `CLAUDE.md` tell AI tools how
+the project works. Read the change yourself before you send it, run the checks below, and be ready to
+explain it.
+
 ## A rule that never changes
 
 VaultZip has no password-cracking or password-recovery component, and it never will. Passwords
@@ -48,7 +65,7 @@ from the window to the disk. The places you will need most:
 - `packaging/` holds the Windows 11 menu package, the scripts that sign it, `build-setup.sh` and
   `tauri-bundle.json`, the bundle settings of the macOS and Linux packages.
 - `CLAUDE.md` holds the notes that AI coding agents follow here, including the command-line and
-  shell-integration contracts.
+  shell-integration contracts. `AGENTS.md` points other AI tools to it.
 
 Each crate is a Cargo package named after its folder, so `crates/io-pipeline` is
 `vaultzip-io-pipeline`. Three differ: `crates/ui` is `vaultzip`, `crates/shell-ext` is
@@ -234,7 +251,7 @@ Before you open the pull request:
   `crates/format/SPEC.md` or a page in `docs/`.
 - [ ] The diff contains only your change, with the line endings of each file intact.
 
-VaultZip is released under the [MIT license](LICENSE).
+VaultZip is released under the [MIT license](LICENSE), and so is what you contribute to it.
 
 ### Report a bug
 

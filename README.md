@@ -12,6 +12,15 @@ It is for people who handle archives often: developers unpacking builds and data
 
 ![VaultZip](docs/images/screenshot.png)
 
+## Free to use and change
+
+VaultZip is open source under the [MIT License](LICENSE). You can use it, copy it, change it, share it and sell it, at home, at school or at work, and you don't have to ask. Edit it by hand or with any AI tool, take only the parts you need, or turn it into something else.
+
+- **Make it yours.** Fork the repository, or download the code and start editing. [docs/BUILDING.md](docs/BUILDING.md) covers building it.
+- **Edit it with AI.** Open the folder in your AI coding tool and say what you want changed. [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) tell the tool how the project works.
+- **What the license asks.** Keep the copyright and license text from [LICENSE](LICENSE) with copies of the code. It comes without a warranty.
+- **One limit from outside.** RAR archives are opened with UnRAR, which has its own license: it is free to use, but not for making a RAR-compatible archiver. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) has the details.
+
 ## Highlights
 
 - **Every core, where the format allows it.** `.vzip` archives are packed, unpacked and tested through a parallel pipeline that keeps memory bounded and writes results in order. Zip extraction and testing run one thread per file, largest first, and a large Deflate entry is decoded on all cores at once. Zip creation compresses many files at once, and 7z decodes its independent blocks in parallel. xz decodes on all cores. RAR and gzip, bzip2, zstd and plain tar streams are single streams, so they run in order.
@@ -186,8 +195,8 @@ To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request.
+Changes are welcome, whether you wrote them by hand or with an AI tool. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request. Its rules are for changes to this repository. In your own copy you decide.
 
 ## License
 
-VaultZip is released under the [MIT License](LICENSE).
+VaultZip is released under the [MIT License](LICENSE). The libraries it uses keep their own licenses, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

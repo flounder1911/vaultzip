@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `AGENTS.md`, which points any AI coding tool to the project guide.
+- `THIRD_PARTY_NOTICES.md`, with the UnRAR license terms and the licenses of the other libraries.
+- The README and CONTRIBUTING say plainly that anyone may use, change and share VaultZip, by hand or with AI tools.
+
 ## [1.0.0] - 2026-12-21
 
 First public release, under the MIT license.

@@ -7,4 +7,8 @@ Two fields are added to `FileHeader`: `redir_type`, copied from the `RedirType` 
 already reports for every entry, and `redir_name`, the name a link or file copy points at (the
 header read now gives unrar a buffer for it). VaultZip uses them to skip symbolic links and
 junctions, and to rebuild hard links and file copies itself from files it already extracted, which
-the original crate gives no way to tell apart from ordinary files. Everything else is unchanged.
+the original crate gives no way to tell apart from ordinary files. Entry headers are read through a
+packed copy of unrar's header struct, because the one in `unrar_sys` doesn't match the layout in
+`dll.hpp`. Everything else is unchanged.
+
+The UnRAR code this crate calls has its own license: see `THIRD_PARTY_NOTICES.md` in the repository root.
